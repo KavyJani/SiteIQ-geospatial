@@ -1,0 +1,120 @@
+{
+  "theme": "dark and light",
+  "archetype": "Archetype 4 (Swiss & High-Contrast)",
+  "typography": {
+    "fonts": {
+      "heading": "Cabinet Grotesk",
+      "body": "IBM Plex Sans",
+      "mono": "JetBrains Mono"
+    },
+    "scale": {
+      "h1": "text-4xl tracking-tighter font-semibold",
+      "h2": "text-2xl tracking-tight font-medium",
+      "h3": "text-xl tracking-tight font-medium",
+      "h4": "text-lg font-medium",
+      "body": "text-sm text-muted-foreground",
+      "labels": "text-xs tracking-[0.2em] uppercase font-mono",
+      "score": "text-6xl tracking-tighter font-medium font-mono"
+    }
+  },
+  "colors": {
+    "light": {
+      "background": "#FFFFFF",
+      "foreground": "#0A0A0A",
+      "muted": "#F4F4F5",
+      "muted-foreground": "#71717A",
+      "border": "#E4E4E7",
+      "primary": "#0A0A0A",
+      "primary-foreground": "#FFFFFF",
+      "accent": "#F4F4F5",
+      "accent-foreground": "#0A0A0A",
+      "signal-red": "#EF4444",
+      "signal-yellow": "#F59E0B",
+      "signal-green": "#10B981",
+      "signal-blue": "#2563EB"
+    },
+    "dark": {
+      "background": "#09090B",
+      "foreground": "#FAFAFA",
+      "muted": "#27272A",
+      "muted-foreground": "#A1A1AA",
+      "border": "#27272A",
+      "primary": "#FAFAFA",
+      "primary-foreground": "#09090B",
+      "accent": "#27272A",
+      "accent-foreground": "#FAFAFA",
+      "signal-red": "#EF4444",
+      "signal-yellow": "#F59E0B",
+      "signal-green": "#10B981",
+      "signal-blue": "#3B82F6"
+    }
+  },
+  "layout_and_spacing": {
+    "philosophy": "Functional, dense, and rigid. Every element has its designated space. Optical alignment is key.",
+    "map_container": "fixed inset-0 z-0",
+    "panels": {
+      "top_nav": "fixed top-4 left-1/2 -translate-x-1/2 z-50 w-full max-w-5xl rounded-xl border border-border/50 bg-background/80 backdrop-blur-xl shadow-sm p-3 flex items-center justify-between",
+      "side_panel_left": "fixed top-24 left-4 z-40 w-80 max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-border/50 bg-background/90 backdrop-blur-xl shadow-lg flex flex-col gap-6 p-6",
+      "side_panel_right": "fixed top-24 right-4 z-40 w-[26rem] max-h-[calc(100vh-8rem)] overflow-y-auto rounded-xl border border-border/50 bg-background/90 backdrop-blur-xl shadow-lg flex flex-col gap-6 p-6",
+      "floating_layer_control": "fixed bottom-6 left-4 z-40 rounded-xl border border-border/50 bg-background/90 backdrop-blur-xl shadow-lg p-4"
+    },
+    "spacing_scale": "Strict tailwind scale. p-4 to p-6 for inner panel padding. gap-4 between major sections. Use generously spaced UI to prevent clutter."
+  },
+  "surface_strategies": {
+    "floating_panels": "Glassmorphism (The Crystal Variant). Heavy backdrop-blur-xl, semi-transparent background (bg-background/80 to 90), 1px subtle inner stroke (border-border/50) to separate from the map.",
+    "data_cards": "Flat solid surfaces with sharp 1px borders inside the panels. No shadows inside panels. Use border-border."
+  },
+  "components_usage": {
+    "shadcn": [
+      "Button (ghost, outline, primary)",
+      "Switch (for layer toggles)",
+      "Slider (for catchment drive times)",
+      "Progress (for factor breakdown bars)",
+      "Dialog (for multi-site comparison and PDF export modal)",
+      "Tabs (for switching between insights and raw data)",
+      "Card (Customized without shadow, crisp borders)"
+    ],
+    "custom": [
+      "Circular Score Gauge (SVG based, uses signal colors based on score)",
+      "AI Insights Text block (uses monospace fonts for labels and slight typographic tension)",
+      "Map Heatmap/Cluster toggle overlays via Leaflet plugins"
+    ]
+  },
+  "motion_and_interactions": {
+    "hover": "Subtle border color darkening, text color changes. For map interactive elements, use transform scale slightly.",
+    "panels": "Slide in from left/right using Framer Motion (initial={{x: -20, opacity: 0}} animate={{x: 0, opacity: 1}}).",
+    "collapsible": "Smooth height/width transitions for side panels to maximize map view. Use a toggle button to collapse/expand panels."
+  },
+  "icons": {
+    "library": "lucide-react",
+    "style": "Clean, thin stroke (1.5px), functional.",
+    "examples": ["Map", "Layers", "Search", "Settings", "Activity", "Sun", "Moon", "Download", "BarChart2", "MapPin", "ChevronLeft", "ChevronRight"]
+  },
+  "media": {
+    "image_urls": {
+      "logo": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/222e8c67-1c78-471c-a2b5-69f514b8a032/images/49bab97a186f196c98d868c51a495abc235bff35c6d0a6a0aca23c7c5b56c38a.png",
+        "description": "SiteIQ Logo - geometric map node. Use in the top navigation bar next to the title."
+      },
+      "ai_insights_bg": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/222e8c67-1c78-471c-a2b5-69f514b8a032/images/107e170c1fce3e19b53f8fa87105b8bea01209882910ba62bc6d1992c48a930e.png",
+        "description": "Dark topographic background. Can be used as a subtle background pattern for the AI Insights card, the PDF export cover page, or empty state loading screens."
+      }
+    }
+  },
+  "accessibility": {
+    "contrast": "Ensure all text on map overlays has sufficient background contrast (use backdrop blurs and solid background colors).",
+    "testing": "All interactive elements MUST have data-testid attributes."
+  },
+  "instructions_to_main_agent": [
+    "Build the dashboard using React, Tailwind CSS, and shadcn/ui.",
+    "The core of the app is a full-screen Leaflet map (react-leaflet). Setup the map to span 100vh and 100vw, fixed to the background.",
+    "All UI elements (navbars, sidebars) MUST float above the map using fixed positioning and z-index. The panels should use glassmorphism to show the map underneath slightly.",
+    "Implement the 'Swiss & High-Contrast' theme: use high-contrast borders (border-border/50), stark typography, and glassmorphism (backdrop-blur) for floating panels.",
+    "Use the provided image URLs strictly for their designated purposes. Do NOT use placeholders.",
+    "Implement light and dark mode toggling using Tailwind's 'dark' class strategy. The Leaflet map tiles should also switch between a light and dark basemap (e.g., CartoDB Positron for light, CartoDB Dark Matter for dark).",
+    "The Right panel contains the Site Readiness Score (a circular SVG gauge) and AI Explainable Insights. Use the provided topographic background subtly for the AI insights section.",
+    "Add 'data-testid' to all buttons, layer toggles, and search inputs.",
+    "Use 'Cabinet Grotesk' for headings and 'IBM Plex Sans' for body text. Add the font imports via Google Fonts or Fontsource in index.css."
+  ]
+}
