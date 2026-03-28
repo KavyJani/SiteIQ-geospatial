@@ -96,7 +96,7 @@ export default function TopNavbar({ onSearch }) {
               {results.map((r, i) => (
                 <button
                   key={i}
-                  data-testid={`search-result-${i}`}
+                  data-testid="search-result-item"
                   onClick={() => handleSelect(r)}
                   className="w-full px-3 py-2.5 text-left hover:bg-muted/60 transition-colors border-b border-border/30 last:border-0 flex items-center gap-2"
                 >
